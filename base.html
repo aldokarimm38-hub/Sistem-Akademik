@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Sistem Informasi Akademik{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<header class="topbar"><a class="brand" href="{{ url_for('dashboard') }}">SIAKAD</a>
+<span class="user">{{ session.get('nama') }} · {{ session.get('role') }}</span>
+<button class="menu-btn" onclick="document.body.classList.toggle('nav-open')">☰</button></header>
+<div class="layout">
+<aside class="sidebar">
+<div class="side-title">MENU UTAMA</div>
+<a href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+{% if session.get('role') == 'admin' %}
+<a href="{{ url_for('mahasiswa') }}">♙ Data Mahasiswa</a>
+<a href="{{ url_for('dosen') }}">♟ Data Dosen</a>
+<a href="{{ url_for('matakuliah') }}">▤ Mata Kuliah</a>
+{% endif %}
+<a href="{{ url_for('jadwal') }}">▦ Jadwal Kuliah</a>
+<a href="{{ url_for('nilai') }}">▣ Lihat Nilai</a>
+{% if session.get('role') == 'admin' %}<a href="{{ url_for('laporan') }}">▥ Laporan</a>{% endif %}
+<a class="logout" href="{{ url_for('logout') }}">⇥ Logout</a>
+</aside>
+<main class="content">
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}
+<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+</main></div>
+</body></html>

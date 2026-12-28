@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Data Mahasiswa{% endblock %}{% block content %}
+<div class="page-head"><div><h1>Data Mahasiswa</h1><p>Tambah, ubah, dan hapus data mahasiswa.</p></div></div>
+<section class="panel"><h2>{{ 'Edit' if edit else 'Form Input' }} Mahasiswa</h2><form class="form-grid" method="post">
+<input type="hidden" name="action" value="save"><input type="hidden" name="id" value="{{ edit.id if edit else '' }}">
+<div><label>NIM</label><input name="nim" required value="{{ edit.nim if edit else '' }}"></div>
+<div><label>Nama mahasiswa</label><input name="nama" required value="{{ edit.nama if edit else '' }}"></div>
+<div><label>Jenis kelamin</label><select name="jk"><option value="">Pilih</option>{% for x in ['Laki-laki','Perempuan'] %}<option {% if edit and edit.jk==x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></div>
+<div><label>Program studi</label><input name="prodi" value="{{ edit.prodi if edit else '' }}"></div>
+<div><label>Email</label><input type="email" name="email" value="{{ edit.email if edit else '' }}"></div>
+<div><label>Nomor HP</label><input name="no_hp" value="{{ edit.no_hp if edit else '' }}"></div>
+<div class="wide"><label>Alamat</label><textarea name="alamat">{{ edit.alamat if edit else '' }}</textarea></div>
+<div class="wide"><button class="primary">Simpan Data</button> <a class="secondary" href="{{ url_for('mahasiswa') }}">Batal</a></div></form></section>
+<section class="panel"><h2>Daftar Mahasiswa</h2><div class="table-wrap"><table><tr><th>NIM</th><th>Nama</th><th>Prodi</th><th>Aksi</th></tr>{% for r in rows %}<tr><td>{{ r.nim }}</td><td>{{ r.nama }}</td><td>{{ r.prodi or '-' }}</td><td class="actions"><a href="{{ url_for('mahasiswa',edit=r.id) }}">Edit</a><form method="post" onsubmit="return confirm('Hapus data ini?')"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ r.id }}"><button class="danger">Hapus</button></form></td></tr>{% else %}<tr><td colspan="4">Belum ada data.</td></tr>{% endfor %}</table></div></section>{% endblock %}

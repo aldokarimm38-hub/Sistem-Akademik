@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login SIAKAD</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body class="auth-page"><section class="auth-card"><div class="logo">S</div><h1>Selamat Datang</h1><p>Sistem Informasi Akademik</p>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for c,m in messages %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
+<form method="post"><label>Username</label><input name="username" required placeholder="Masukkan username"><label>Password</label><input type="password" name="password" required placeholder="Masukkan password"><button class="primary full">Login</button></form>
+<p class="small">Belum punya akun? <a href="{{ url_for('register') }}">Registrasi mahasiswa</a></p>
+<p class="hint">Akun admin awal: <b>admin</b> / <b>admin123</b></p></section></body></html>
